@@ -256,7 +256,7 @@ check_grub_efi_removable_status() {
 		return
 	fi
 
-	debconf_value="$(debconf-show --db configdb "${GRUB_EFI_PACKAGE}" grub-pc | grep 'force_efi_extra_removable')"
+	debconf_value="$(debconf-show --db configdb "${GRUB_EFI_PACKAGE}" grub-pc | grep 'force_efi_extra_removable' || true)"
 
 	# packages already set up to install a removable copy, let's trust that it works
 	if echo "${debconf_value}" | grep -qE ': true$'; then
