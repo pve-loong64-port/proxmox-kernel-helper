@@ -1,3 +1,21 @@
+proxmox-kernel-helper (9.2.3) trixie; urgency=medium
+
+  * fix #8395: proxmox-boot: select the GRUB EFI target, boot binary names,
+    and meta-package by architecture instead of hardcoding x86_64. This fixes
+    boot loader setup, kernel syncing, and package-upgrade reinitialization
+    on arm64 systems using GRUB on the ESP (such as ZFS or Btrfs root with
+    Secure Boot) and avoids false grub-efi-amd64 warnings on arm64 EFI
+    installs.
+
+  * proxmox-boot-tool: fail with a clear error instead of attempting an
+    i386-pc GRUB install when invoked on arm64 without /sys/firmware/efi
+    mounted.
+
+  * kernel hooks: avoid aborting kernel installation when checking the
+    removable EFI boot loader setting and debconf has no entry for it.
+
+ -- Proxmox Support Team <support@proxmox.com>  Wed, 02 Dec 2026 21:46:00 +0100
+
 proxmox-kernel-helper (9.2.2) trixie; urgency=medium
 
   * kernel hooks: flag pending reboot after installing a new kernel using the
