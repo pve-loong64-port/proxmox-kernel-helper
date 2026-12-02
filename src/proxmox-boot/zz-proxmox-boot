@@ -80,7 +80,7 @@ update_esp_func() {
 
 	# reset per ESP, an earlier GRUB ESP must not decide the mode of this one
 	grub=
-	if [ -e "${mountpoint}/EFI/proxmox/grubx64.efi" ]; then
+	if [ -e "${mountpoint}/EFI/proxmox/grub${EFI_ARCH_SUFFIX}.efi" ]; then
 		grub=1
 	fi
 	if [ -d /sys/firmware/efi ] && [ "$grub" != 1 ]; then
@@ -237,12 +237,12 @@ check_grub_efi_package() {
 		return
 	fi
 
-	if [ -f /usr/share/doc/grub-efi-amd64/changelog.Debian.gz ]; then
+	if [ -f "/usr/share/doc/${GRUB_EFI_PACKAGE}/changelog.Debian.gz" ]; then
 		return
 	fi
 
-	warn "System booted in EFI-mode but 'grub-efi-amd64' meta-package not installed!"
-	warn "Install 'grub-efi-amd64' to get updates."
+	warn "System booted in EFI-mode but '${GRUB_EFI_PACKAGE}' meta-package not installed!"
+	warn "Install '${GRUB_EFI_PACKAGE}' to get updates."
 }
 
 check_grub_efi_removable_status() {
@@ -252,11 +252,11 @@ check_grub_efi_removable_status() {
 	fi
 
 	# no removable bootloader
-	if [ ! -f "/boot/efi/EFI/BOOT/BOOTX64.efi" ]; then
+	if [ ! -f "/boot/efi/EFI/BOOT/${EFI_REMOVABLE_LOADER}" ]; then
 		return
 	fi
 
-	debconf_value="$(debconf-show --db configdb grub-efi-amd64 grub-pc | grep 'force_efi_extra_removable')"
+	debconf_value="$(debconf-show --db configdb "${GRUB_EFI_PACKAGE}" grub-pc | grep 'force_efi_extra_removable')"
 
 	# packages already set up to install a removable copy, let's trust that it works
 	if echo "${debconf_value}" | grep -qE ': true$'; then
@@ -264,12 +264,12 @@ check_grub_efi_removable_status() {
 	fi
 
 	echo ""
-	echo "Removable bootloader found at '/boot/efi/EFI/BOOT/BOOTX64.efi', but GRUB packages not set up to update it!"
+	echo "Removable bootloader found at '/boot/efi/EFI/BOOT/${EFI_REMOVABLE_LOADER}', but GRUB packages not set up to update it!"
 	echo "Run the following command:"
 	echo ""
-	echo "echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | debconf-set-selections -v -u"
+	echo "echo '${GRUB_EFI_PACKAGE} grub2/force_efi_extra_removable boolean true' | debconf-set-selections -v -u"
 	echo ""
-	echo "Then reinstall GRUB with 'apt install --reinstall grub-efi-amd64'"
+	echo "Then reinstall GRUB with 'apt install --reinstall ${GRUB_EFI_PACKAGE}'"
 	echo ""
 }
 

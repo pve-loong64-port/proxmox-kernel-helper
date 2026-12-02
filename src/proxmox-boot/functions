@@ -14,6 +14,22 @@ PMX_ESP_DIR="EFI/proxmox"
 PMX_LOADER_CONF="loader/loader.conf"
 GRUB_PIN_SNIPPET="/etc/default/grub.d/proxmox-kernel-pin.cfg"
 
+# The GRUB EFI target and file names depend on the architecture.
+case "$(dpkg --print-architecture)" in
+	arm64)
+		GRUB_EFI_TARGET='arm64-efi'
+		EFI_ARCH_SUFFIX='aa64'
+		EFI_REMOVABLE_LOADER='BOOTAA64.EFI'
+		GRUB_EFI_PACKAGE='grub-efi-arm64'
+		;;
+	*)
+		GRUB_EFI_TARGET='x86_64-efi'
+		EFI_ARCH_SUFFIX='x64'
+		EFI_REMOVABLE_LOADER='BOOTX64.EFI'
+		GRUB_EFI_PACKAGE='grub-efi-amd64'
+		;;
+esac
+
 # adapted from /etc/kernel/postinst.d/apt-auto-removal as present in
 # debian's apt package:
 #

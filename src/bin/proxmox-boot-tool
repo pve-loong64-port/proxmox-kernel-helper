@@ -162,7 +162,7 @@ init_bootloader() {
 	mount -t vfat -o umask=0077 "$part" "$esp_mp"
 
 	if [ -z "$mode" ]; then
-		if [ -e "$esp_mp/EFI/proxmox/grubx64.efi" ]; then
+		if [ -e "$esp_mp/EFI/proxmox/grub${EFI_ARCH_SUFFIX}.efi" ]; then
 			# for reinit support
 			mode=grub
 		fi
@@ -176,18 +176,18 @@ init_bootloader() {
 			cp "/boot/$memtest" "$esp_mp/"
 		fi
 		if [ -n "$mode" ] && [ "$mode" = "grub" ]; then
-			echo "Installing grub x86_64 target.."
+			echo "Installing grub ${GRUB_EFI_TARGET} target.."
 			grub-install.real \
 				--boot-directory "${esp_mp}" \
-				--target x86_64-efi \
+				--target "${GRUB_EFI_TARGET}" \
 				--no-floppy \
 				--efi-directory "${esp_mp}" \
 				--bootloader-id 'proxmox' \
 				"/dev/$PKNAME"
-			echo "Installing grub x86_64 target (removable).."
+			echo "Installing grub ${GRUB_EFI_TARGET} target (removable).."
 			grub-install.real \
 				--boot-directory "${esp_mp}" \
-				--target x86_64-efi \
+				--target "${GRUB_EFI_TARGET}" \
 				--no-floppy \
 				--efi-directory "${esp_mp}" \
 				--removable \
