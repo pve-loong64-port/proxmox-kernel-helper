@@ -15,7 +15,8 @@ PMX_LOADER_CONF="loader/loader.conf"
 GRUB_PIN_SNIPPET="/etc/default/grub.d/proxmox-kernel-pin.cfg"
 
 # The GRUB EFI target and file names depend on the architecture.
-case "$(dpkg --print-architecture)" in
+DPKG_ARCH="$(dpkg --print-architecture)"
+case "$DPKG_ARCH" in
 	arm64)
 		GRUB_EFI_TARGET='arm64-efi'
 		EFI_ARCH_SUFFIX='aa64'
