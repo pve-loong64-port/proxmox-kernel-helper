@@ -232,9 +232,9 @@ init_bootloader() {
 			fi
 		fi
 	else
-		if [ "$DPKG_ARCH" = "arm64" ]; then
+		if [ "$DPKG_ARCH" = "arm64" ] || [ "$DPKG_ARCH" = "loong64" ]; then
 			umount "$part" || true
-			warn "E: legacy BIOS boot is not supported on arm64 (is /sys/firmware/efi mounted?)."
+			warn "E: legacy BIOS boot is not supported on ${DPKG_ARCH} (is /sys/firmware/efi mounted?)."
 			exit 1
 		fi
 		memtest=memtest86+x64.bin
